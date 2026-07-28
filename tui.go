@@ -244,8 +244,7 @@ func runTUI(platforms []platformItem) error {
 		}
 
 		if hasPreview {
-			selRow := 1 + (sel - start)
-			maxPL := termH - 2 - selRow
+			maxPL := termH - 3
 			if maxPL < 0 {
 				maxPL = 0
 			}
@@ -254,7 +253,7 @@ func runTUI(platforms []platformItem) error {
 				if pi >= maxPL {
 					break
 				}
-				moveTo(selRow+pi, previewCol)
+				moveTo(1+pi, previewCol)
 				if len(pl) > previewW {
 					pl = pl[:previewW]
 				}

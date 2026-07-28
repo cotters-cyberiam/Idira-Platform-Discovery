@@ -9,6 +9,7 @@ import (
 
 func main() {
 	exportPath := flag.String("o", "", "export the full JSON response to a file")
+	jsonOnly := flag.Bool("json", false, "output JSON directly without interactive TUI")
 	flag.Parse()
 
 	fmt.Print("Enter your tenant: ")
@@ -35,7 +36,18 @@ func main() {
 		fmt.Printf("Output exported to %s\n", *exportPath)
 	}
 
-	if err := runInteractive(data); err != nil {
+	if *jsonOnly {
+		printColoredJSON(data)
+		return
+	}
+
+	platforms, err := extractPlatforms(data)
+	if err != nil || len(platforms) == 0 {
+		printColoredJSON(data)
+		return
+	}
+
+	if err := runTUI(platforms); err != nil {
 		printColoredJSON(data)
 	}
 }

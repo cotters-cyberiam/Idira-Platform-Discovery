@@ -19,4 +19,5 @@
 - Suppress fzf not-found errors; gracefully fall back to indented JSON display when fzf is unavailable
 - Replace `exec.LookPath` with manual PATH search (`os.Stat`) to avoid Windows OS-level error dialogs from executable-search APIs
 - Network errors now show user-friendly messages (e.g. "could not reach the API — check your network connection and tenant name") instead of raw Go error text
+- 404 responses now show "tenant not found — check the tenant name you entered" instead of "API returned HTTP 404"
 - TUI preview is now always pinned to the top of the terminal instead of following the selected list item position

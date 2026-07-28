@@ -71,6 +71,27 @@ func TestFetch_NonOKStatus(t *testing.T) {
 	}
 }
 
+func TestFetch_NotFound(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer server.Close()
+
+	client := &PlatformDiscoveryClient{
+		tenant:     "bad-tenant",
+		baseURL:    server.URL,
+		httpClient: server.Client(),
+	}
+
+	_, err := client.Fetch()
+	if err == nil {
+		t.Fatal("expected error for 404")
+	}
+	if err.Error() != "tenant not found — check the tenant name you entered" {
+		t.Fatalf("unexpected error message: %s", err.Error())
+	}
+}
+
 func TestFetch_InvalidURL(t *testing.T) {
 	client := &PlatformDiscoveryClient{
 		tenant:     "test-tenant",

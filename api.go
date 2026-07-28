@@ -32,6 +32,9 @@ func (c *PlatformDiscoveryClient) Fetch() ([]byte, error) {
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, fmt.Errorf("tenant not found — check the tenant name you entered")
+	}
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("API returned HTTP %d", resp.StatusCode)
 	}

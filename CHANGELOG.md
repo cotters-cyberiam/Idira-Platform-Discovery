@@ -19,3 +19,4 @@
 - Suppress fzf not-found errors; gracefully fall back to indented JSON display when fzf is unavailable
 - Replace `exec.LookPath` with manual PATH search (`os.Stat`) to avoid Windows OS-level error dialogs from executable-search APIs
 - Network errors now show user-friendly messages (e.g. "could not reach the API — check your network connection and tenant name") instead of raw Go error text
+- TUI preview pane now aligns with the selected list item row instead of always starting at row 1; fixes truncated preview for items 1-6

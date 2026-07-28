@@ -230,13 +230,17 @@ func runTUI(platforms []platformItem) error {
 				fmt.Printf("   %-*s\033[K", numCols, label)
 			}
 			if hasPreview && idx == sel {
-				moveTo(1, previewCol)
+				selRow := 1 + i
+				maxPL := termH - 2 - selRow
+				if maxPL < 0 {
+					maxPL = 0
+				}
 				previewLines := strings.Split(previewData, "\n")
 				for pi, pl := range previewLines {
-					if pi >= termH-3 {
+					if pi >= maxPL {
 						break
 					}
-					moveTo(1+pi, previewCol)
+					moveTo(selRow+pi, previewCol)
 					line := pl
 					if len(line) > previewW {
 						line = line[:previewW]

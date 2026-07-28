@@ -225,28 +225,9 @@ func runTUI(platforms []platformItem) error {
 				label = label[:numCols]
 			}
 			if idx == sel {
-				fmt.Printf("\033[7m > %-*s\033[K\033[0m", numCols, label)
+				fmt.Printf("\033[7m > %-*s\033[0m", numCols, label)
 			} else {
-				fmt.Printf("   %-*s\033[K", numCols, label)
-			}
-			if hasPreview && idx == sel {
-				selRow := 1 + i
-				maxPL := termH - 2 - selRow
-				if maxPL < 0 {
-					maxPL = 0
-				}
-				previewLines := strings.Split(previewData, "\n")
-				for pi, pl := range previewLines {
-					if pi >= maxPL {
-						break
-					}
-					moveTo(selRow+pi, previewCol)
-					line := pl
-					if len(line) > previewW {
-						line = line[:previewW]
-					}
-					fmt.Print("\033[36m" + line + "\033[K\033[0m")
-				}
+				fmt.Printf("   %-*s", numCols, label)
 			}
 		}
 
@@ -254,10 +235,30 @@ func runTUI(platforms []platformItem) error {
 			moveTo(1+i, 0)
 			clearLine()
 		}
+
 		for i := 0; i < termH-2; i++ {
 			if hasPreview {
 				moveTo(1+i, previewCol-1)
-				fmt.Print("\033[37m\u2502\033[0m")
+				fmt.Print("\033[37m\u2502\033[K\033[0m")
+			}
+		}
+
+		if hasPreview {
+			selRow := 1 + (sel - start)
+			maxPL := termH - 2 - selRow
+			if maxPL < 0 {
+				maxPL = 0
+			}
+			previewLines := strings.Split(previewData, "\n")
+			for pi, pl := range previewLines {
+				if pi >= maxPL {
+					break
+				}
+				moveTo(selRow+pi, previewCol)
+				if len(pl) > previewW {
+					pl = pl[:previewW]
+				}
+				fmt.Print("\033[36m" + pl + "\033[K\033[0m")
 			}
 		}
 

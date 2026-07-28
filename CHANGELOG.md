@@ -10,3 +10,6 @@
 - JSON output with coloured terminal display (`output.go`)
 - Export to file via `-o` flag (`output.go`)
 - Comprehensive test suite for all packages
+
+### Fixed
+- Suppress fzf not-found errors; gracefully fall back to indented JSON display when fzf is unavailable

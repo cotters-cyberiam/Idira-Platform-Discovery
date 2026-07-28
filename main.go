@@ -35,12 +35,7 @@ func main() {
 		fmt.Printf("Output exported to %s\n", *exportPath)
 	}
 
-	if isFzfAvailable() {
-		if err := runInteractive(data); err != nil {
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-			os.Exit(1)
-		}
-	} else {
+	if err := runInteractive(data); err != nil {
 		printColoredJSON(data)
 	}
 }

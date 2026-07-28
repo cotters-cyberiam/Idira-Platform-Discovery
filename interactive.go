@@ -77,6 +77,10 @@ func guessLabel(item interface{}) string {
 }
 
 func runInteractive(rawJSON []byte) error {
+	if !isFzfAvailable() {
+		return fmt.Errorf("fzf not found")
+	}
+
 	platforms, err := extractPlatforms(rawJSON)
 	if err != nil {
 		return fmt.Errorf("failed to parse response: %w", err)
@@ -114,7 +118,6 @@ func runInteractive(rawJSON []byte) error {
 
 	cmd := exec.Command("fzf", "--preview", previewCmd)
 	cmd.Stdin = strings.NewReader(strings.Join(labels, "\n"))
-	cmd.Stderr = os.Stderr
 
 	out, err := cmd.Output()
 	if err != nil {

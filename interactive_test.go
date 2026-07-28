@@ -106,6 +106,9 @@ func TestGuessLabel_JSONFallback(t *testing.T) {
 }
 
 func TestRunInteractive_InvalidJSON(t *testing.T) {
+	if !isFzfAvailable() {
+		t.Skip("fzf not available")
+	}
 	err := runInteractive([]byte(`{invalid}`))
 	if err == nil {
 		t.Fatal("expected error for invalid JSON")
@@ -113,6 +116,9 @@ func TestRunInteractive_InvalidJSON(t *testing.T) {
 }
 
 func TestRunInteractive_EmptyResponse(t *testing.T) {
+	if !isFzfAvailable() {
+		t.Skip("fzf not available")
+	}
 	err := runInteractive([]byte(`[]`))
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)

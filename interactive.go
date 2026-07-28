@@ -22,21 +22,28 @@ func extractPlatforms(rawJSON []byte) ([]platformItem, error) {
 	}
 
 	items := findArray(data)
-	if items == nil {
-		label := guessLabel(data)
-		return []platformItem{{label: label, data: data}}, nil
+	if items != nil {
+		if len(items) == 0 {
+			return nil, nil
+		}
+		var platforms []platformItem
+		for _, item := range items {
+			label := guessLabel(item)
+			platforms = append(platforms, platformItem{label: label, data: item})
+		}
+		return platforms, nil
 	}
 
-	if len(items) == 0 {
-		return nil, nil
+	if m, ok := data.(map[string]interface{}); ok && hasObjectValues(m) {
+		var platforms []platformItem
+		for key, val := range m {
+			platforms = append(platforms, platformItem{label: key, data: val})
+		}
+		return platforms, nil
 	}
 
-	var platforms []platformItem
-	for _, item := range items {
-		label := guessLabel(item)
-		platforms = append(platforms, platformItem{label: label, data: item})
-	}
-	return platforms, nil
+	label := guessLabel(data)
+	return []platformItem{{label: label, data: data}}, nil
 }
 
 func findArray(data interface{}) []interface{} {
@@ -53,6 +60,15 @@ func findArray(data interface{}) []interface{} {
 	default:
 		return nil
 	}
+}
+
+func hasObjectValues(m map[string]interface{}) bool {
+	for _, val := range m {
+		if _, ok := val.(map[string]interface{}); ok {
+			return true
+		}
+	}
+	return false
 }
 
 func guessLabel(item interface{}) string {

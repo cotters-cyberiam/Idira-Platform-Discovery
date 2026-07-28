@@ -43,6 +43,31 @@ func TestExtractPlatforms_ObjectNoArray(t *testing.T) {
 	}
 }
 
+func TestExtractPlatforms_ObjectWithObjectValues(t *testing.T) {
+	input := []byte(`{
+		"secrets_manager": {"ui": "https://ui.example.com", "region": "eu-west-2"},
+		"pcloud": {"ui": "https://pcloud.example.com", "region": "eu-west-2"}
+	}`)
+	platforms, err := extractPlatforms(input)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(platforms) != 2 {
+		t.Fatalf("expected 2 platforms, got %d", len(platforms))
+	}
+	if platforms[0].label != "pcloud" && platforms[0].label != "secrets_manager" {
+		t.Fatalf("unexpected label: %s", platforms[0].label)
+	}
+	// Verify the data is the inner object, not the whole response
+	data, ok := platforms[0].data.(map[string]interface{})
+	if !ok {
+		t.Fatal("expected data to be map[string]interface{}")
+	}
+	if _, exists := data["ui"]; !exists {
+		t.Fatal("expected 'ui' key in platform data")
+	}
+}
+
 func TestExtractPlatforms_EmptyArray(t *testing.T) {
 	input := []byte(`[]`)
 	platforms, err := extractPlatforms(input)

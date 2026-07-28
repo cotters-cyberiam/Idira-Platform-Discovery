@@ -121,17 +121,17 @@ func runInteractive(rawJSON []byte) error {
 		if err := os.WriteFile(filePath, data, 0644); err != nil {
 			return fmt.Errorf("failed to write temp file: %w", err)
 		}
-		labels = append(labels, p.label)
+		labels = append(labels, fmt.Sprintf("%d\t%s", i, p.label))
 	}
 
 	var previewCmd string
 	if runtime.GOOS == "windows" {
-		previewCmd = fmt.Sprintf("type %s\\{n}.json", tmpDir)
+		previewCmd = fmt.Sprintf("type %s\\{1}.json", tmpDir)
 	} else {
-		previewCmd = fmt.Sprintf("cat %s/{n}.json", tmpDir)
+		previewCmd = fmt.Sprintf("cat %s/{1}.json", tmpDir)
 	}
 
-	cmd := exec.Command("fzf", "--preview", previewCmd)
+	cmd := exec.Command("fzf", "--preview", previewCmd, "--with-nth", "2..", "--delimiter", "\t")
 	cmd.Stdin = strings.NewReader(strings.Join(labels, "\n"))
 
 	out, err := cmd.Output()
@@ -142,7 +142,12 @@ func runInteractive(rawJSON []byte) error {
 		return fmt.Errorf("fzf failed: %w", err)
 	}
 
-	selectedLabel := strings.TrimSpace(string(out))
+	selectedLine := strings.TrimSpace(string(out))
+	parts := strings.SplitN(selectedLine, "\t", 2)
+	selectedLabel := parts[0]
+	if len(parts) == 2 {
+		selectedLabel = parts[1]
+	}
 	for _, p := range platforms {
 		if p.label == selectedLabel {
 			data, _ := json.MarshalIndent(p.data, "", "  ")

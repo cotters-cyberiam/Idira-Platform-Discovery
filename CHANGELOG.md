@@ -17,3 +17,4 @@
 
 ### Changed
 - `extractPlatforms` now enumerates object keys as platform labels when the API returns a map with object values (e.g. `{"secrets_manager": {...}, "pcloud": {...}}`)
+- fzf input lines now include a tab-delimited index prefix; preview uses `{1}` (field index) instead of `{n}` (line number) for reliable file lookup

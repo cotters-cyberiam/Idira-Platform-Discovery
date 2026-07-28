@@ -67,7 +67,6 @@ func guessLabel(item interface{}) string {
 			if s, ok := val.(string); ok {
 				return s
 			}
-			break
 		}
 		data, _ := json.Marshal(v)
 		return string(data)

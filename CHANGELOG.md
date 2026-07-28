@@ -13,3 +13,4 @@
 
 ### Fixed
 - Suppress fzf not-found errors; gracefully fall back to indented JSON display when fzf is unavailable
+- Replace `exec.LookPath` with manual PATH search (`os.Stat`) to avoid Windows OS-level error dialogs from executable-search APIs

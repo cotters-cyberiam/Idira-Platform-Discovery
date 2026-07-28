@@ -121,7 +121,7 @@ func runInteractive(rawJSON []byte) error {
 		if err := os.WriteFile(filePath, data, 0644); err != nil {
 			return fmt.Errorf("failed to write temp file: %w", err)
 		}
-		labels = append(labels, fmt.Sprintf("%d\t%s", i, p.label))
+		labels = append(labels, fmt.Sprintf("%d:%s", i, p.label))
 	}
 
 	var previewCmd string
@@ -131,7 +131,7 @@ func runInteractive(rawJSON []byte) error {
 		previewCmd = fmt.Sprintf("cat %s/{1}.json", tmpDir)
 	}
 
-	cmd := exec.Command("fzf", "--preview", previewCmd, "--with-nth", "2..", "--delimiter", "\t")
+	cmd := exec.Command("fzf", "--preview", previewCmd, "--with-nth", "2..", "--delimiter", ":")
 	cmd.Stdin = strings.NewReader(strings.Join(labels, "\n"))
 
 	out, err := cmd.Output()
@@ -143,7 +143,7 @@ func runInteractive(rawJSON []byte) error {
 	}
 
 	selectedLine := strings.TrimSpace(string(out))
-	parts := strings.SplitN(selectedLine, "\t", 2)
+	parts := strings.SplitN(selectedLine, ":", 2)
 	selectedLabel := parts[0]
 	if len(parts) == 2 {
 		selectedLabel = parts[1]

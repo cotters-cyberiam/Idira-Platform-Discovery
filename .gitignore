@@ -1,3 +1,8 @@
 *.exe
 *.exe~
 *.test
+
+# Local-only markdown docs (kept out of the public repo)
+CHANGELOG.md
+agents.md
+plan.md

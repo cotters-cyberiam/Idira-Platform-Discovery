@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `README.md` documenting application capabilities, CLI flags, and TUI usage for GitHub publishing
 - Initial Go module scaffold (`go.mod`)
 - API client for Platform Discovery endpoint (`api.go`)
 - JSON output with coloured terminal display (`output.go`)
